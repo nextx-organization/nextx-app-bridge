@@ -4,6 +4,7 @@ name: release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 permissions: { contents: read }
 concurrency:
   group: release-${{ github.ref }}
@@ -22,7 +23,11 @@ jobs:
         id: v
         run: |
           v=$(node -p 'require("./package.json").version'); n=$(node -p 'require("./package.json").name')
-          [ "$GITHUB_REF_NAME" = "v$v" ] || { echo "::error::tag $GITHUB_REF_NAME does not match package.json $v"; exit 1; }
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            [ "$GITHUB_REF_NAME" = "v$v" ] || { echo "::error::tag $GITHUB_REF_NAME does not match package.json $v"; exit 1; }
+          else
+            git fetch -q --tags; git rev-parse -q --verify "refs/tags/v$v" >/dev/null || { echo "::error::no tag v$v for package.json version"; exit 1; }
+          fi
           if npm view "$n@$v" version >/dev/null 2>&1; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
       - run: npm ci --no-audit --no-fund

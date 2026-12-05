@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- First release on npm. Browser build also served from jsDelivr (`dist/app-bridge.min.js`).
+
 ## 2.0.0
 
 - First public release of App Bridge v2: handshake, session token (`getSessionToken`, `fetch`), toast, loading,
