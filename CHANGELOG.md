@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2
+
+- Releases are now published from GitHub Actions with npm trusted publishing and provenance.
+
 ## 2.0.1
 
 - First release on npm. Browser build also served from jsDelivr (`dist/app-bridge.min.js`).

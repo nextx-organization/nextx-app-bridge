@@ -1,6 +1,6 @@
 {
   "name": "@nextxai/app-bridge",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "App Bridge for apps embedded in NextX and Gym Master: session token, toasts, confirm, save bar, navigation, record picker",
   "keywords": [
     "nextx",

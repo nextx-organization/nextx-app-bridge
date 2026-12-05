@@ -1,5 +1,5 @@
-# Publishes @nextxai/app-bridge to npm with provenance when a vX.Y.Z tag is pushed.
-#   Trusted publishing (OIDC) once configured on npmjs.com; until then NPM_TOKEN (environment "npm") is used.
+# Publishes this package to npm with provenance when a vX.Y.Z tag is pushed.
+#   Uses npm trusted publishing (OIDC) — no token is stored in this repository.
 name: release
 on:
   push:
@@ -34,8 +34,6 @@ jobs:
       - run: npm run typecheck && npm test && npm run build
       - name: Publish
         if: steps.v.outputs.skip != '1'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [ "${{ vars.PUBLISH_ENABLED }}" = true ]; then
             npm publish --provenance --access public
