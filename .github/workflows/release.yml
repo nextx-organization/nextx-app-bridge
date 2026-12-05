@@ -1,0 +1,47 @@
+# Publishes @nextxai/app-bridge to npm with provenance when a vX.Y.Z tag is pushed.
+#   Trusted publishing (OIDC) once configured on npmjs.com; until then NPM_TOKEN (environment "npm") is used.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions: { contents: read }
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment: npm
+    permissions: { contents: write, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, registry-url: "https://registry.npmjs.org" }
+      - run: npm install -g npm@11.6.2
+      - name: Resolve version
+        id: v
+        run: |
+          v=$(node -p 'require("./package.json").version'); n=$(node -p 'require("./package.json").name')
+          [ "$GITHUB_REF_NAME" = "v$v" ] || { echo "::error::tag $GITHUB_REF_NAME does not match package.json $v"; exit 1; }
+          if npm view "$n@$v" version >/dev/null 2>&1; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck && npm test && npm run build
+      - name: Publish
+        if: steps.v.outputs.skip != '1'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ "${{ vars.PUBLISH_ENABLED }}" = true ]; then
+            npm publish --provenance --access public
+          else
+            npm publish --dry-run --access public
+          fi
+      - name: GitHub Release
+        if: vars.PUBLISH_ENABLED == 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          npm pack --silent >/dev/null; shasum -a 256 *.tgz > SHA256SUMS
+          v=${{ steps.v.outputs.version }}
+          awk -v v="$v" '$0 ~ "^## "v"( |$)"{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          gh release view "v$v" >/dev/null 2>&1 || gh release create "v$v" *.tgz SHA256SUMS dist/app-bridge.min.js --title "v$v" --notes-file notes.md --verify-tag

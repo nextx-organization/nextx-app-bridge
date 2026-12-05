@@ -1,0 +1,49 @@
+{
+  "name": "@nextxai/app-bridge",
+  "version": "2.0.0",
+  "description": "App Bridge for apps embedded in NextX and Gym Master: session token, toasts, confirm, save bar, navigation, record picker",
+  "keywords": [
+    "nextx",
+    "gymmaster",
+    "app-bridge",
+    "ui-extension",
+    "iframe",
+    "embedded-app"
+  ],
+  "homepage": "https://developers.nextx.vn/docs/apps/bridge",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json --emitDeclarationOnly && node build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nextx-organization/nextx-app-bridge.git"
+  },
+  "bugs": "https://github.com/nextx-organization/nextx-app-bridge/issues",
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.9"
+  }
+}
