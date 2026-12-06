@@ -68,6 +68,27 @@ Events: `theme.changed`, `locale.changed`, `record.updated`, `saveBar.save`, `sa
 Errors are `BridgeError` with `code`: `capability_not_declared`, `surface_not_allowed`, `invalid_args`,
 `not_supported`, `no_session`, `timeout`, `not_embedded`, `failed`.
 
+## UI kit (`/ui`)
+
+Make embedded pages look like the rest of NextX — same tokens, light/dark follows the user's NextX theme.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@nextxai/app-bridge@2/dist/app-bridge.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@nextxai/app-bridge@2/dist/app-ui.min.js"></script>
+<script>NextX.createApp().then(nx => NextXUI.mountUi({ app: nx }))</script>
+```
+
+```ts
+import { createApp } from '@nextxai/app-bridge'
+import { mountUi } from '@nextxai/app-bridge/ui'
+mountUi({ app: await createApp() })
+```
+
+Plain `button`, `input`, `select`, `textarea` and `table` are styled for you (button variants: `secondary`, `ghost`,
+`danger`; `aria-busy="true"` shows a spinner). Components: `<nx-card>`, `<nx-badge tone="success|warning|danger|info|neutral">`,
+`<nx-banner tone>`, `<nx-stat label value delta>`, `<nx-empty>`, `<nx-spinner>`, `<nx-tabs>` (children with `data-tab`).
+Layout helpers: `.nx-row`, `.nx-stack`, `.nx-grid`, `.nx-muted`.
+
 ## Verify the token on your server
 
 Verify with the JWKS published at `https://developers.nextx.vn/docs/apps` (same keys as card tickets):

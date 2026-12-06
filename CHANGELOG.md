@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0
+
+- UI kit `@nextxai/app-bridge/ui` (+ CDN `dist/app-ui.min.js`, `window.NextXUI`): NextX tokens, light/dark from the host theme, styled native controls and `nx-*` components.
+
 ## 2.0.2
 
 - Releases are now published from GitHub Actions with npm trusted publishing and provenance.
